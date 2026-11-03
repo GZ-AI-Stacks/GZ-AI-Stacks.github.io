@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notfallmappe Digital — Kostenlose Demo</title>
+<meta name="description" content="Notfallmappe Digital kostenlos ausprobieren: bis zu 3 Einträge, Druckansicht, PIN-Schutz. Die Vollversion gibt es für 22,90 € einmalig.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.gz-ai-stacks.de/notfallmappe-digital/">
+<meta name="theme-color" content="#3f6b52">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSIjM2Y2YjUyIi8+CiAgPHBhdGggZD0iTTEyMCAxNjhjMC0xMy4zIDEwLjctMjQgMjQtMjRoOTJsMjggMzJoMTI4YzEzLjMgMCAyNCAxMC43IDI0IDI0djIwSDEyMHYtNTJ6IiBmaWxsPSIjY2ZhOTZhIi8+CiAgPHJlY3QgeD0iOTYiIHk9IjE5NiIgd2lkdGg9IjMyMCIgaGVpZ2h0PSIxNjQiIHJ4PSIxNiIgZmlsbD0iI2ZkZjhlYyIvPgogIDxjaXJjbGUgY3g9IjM3MiIgY3k9IjE3NiIgcj0iMzAiIGZpbGw9IiNhODNlM2UiLz4KICA8cmVjdCB4PSIzNjQiIHk9IjE2MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iI2ZkZjhlYyIvPgogIDxjaXJjbGUgY3g9IjM3MiIgY3k9IjE5MCIgcj0iNCIgZmlsbD0iI2ZkZjhlYyIvPgo8L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSIjM2Y2YjUyIi8+CiAgPHBhdGggZD0iTTEyMCAxNjhjMC0xMy4zIDEwLjctMjQgMjQtMjRoOTJsMjggMzJoMTI4YzEzLjMgMCAyNCAxMC43IDI0IDI0djIwSDEyMHYtNTJ6IiBmaWxsPSIjY2ZhOTZhIi8+CiAgPHJlY3QgeD0iOTYiIHk9IjE5NiIgd2lkdGg9IjMyMCIgaGVpZ2h0PSIxNjQiIHJ4PSIxNiIgZmlsbD0iI2ZkZjhlYyIvPgogIDxjaXJjbGUgY3g9IjM3MiIgY3k9IjE3NiIgcj0iMzAiIGZpbGw9IiNhODNlM2UiLz4KICA8cmVjdCB4PSIzNjQiIHk9IjE2MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iI2ZkZjhlYyIvPgogIDxjaXJjbGUgY3g9IjM3MiIgY3k9IjE5MCIgcj0iNCIgZmlsbD0iI2ZkZjhlYyIvPgo8L3N2Zz4=">
+<style>
+:root{
+  --bg:#ddd0b0; --paper:#fffaf2; --paper2:#f0e2c2; --line:#c9b98f;
+  --ink:#2e2a22; --ink-soft:#736a56;
+  --desk:#8a5f38; --desk2:#5f3d1f; --leather:#6d2230; --leather2:#4a1420; --ring:#ccd0d6;
+  --tab1:#f3ead2; --tab2:#dce9e0; --tab3:#e3ddef; --tab4:#f6f0cf; --tab5:#f5ddd0; --tab6:#dfe6ef;
+  --green:#3f6b52; --green-soft:#dde9e0;
+  --terra:#b5652f; --terra-soft:#f3e2cf;
+  --ok:#3f6b52; --ok-soft:#dde9e0;
+  --warn:#b5652f; --warn-soft:#f3e2cf;
+  --err:#a83e3e; --err-soft:#f2dcdc;
+  --zoom:1;
+}
+:root[data-theme="dark"]{
+  --bg:#332c1f; --paper:#26211a; --paper2:#3d3526; --line:#4a4030;
+  --ink:#f1e8d8; --ink-soft:#b6a888;
+  --desk:#3d2b1a; --desk2:#251a10; --leather:#4a1a24; --leather2:#2f0e16; --ring:#9198a1;
+  --tab1:#3b3426; --tab2:#2b3d32; --tab3:#312b3d; --tab4:#3a3722; --tab5:#3d2b22; --tab6:#28303a;
+  --green:#7fb494; --green-soft:#233329;
+  --terra:#cc785c; --terra-soft:#3d2318;
+  --ok:#7fb494; --ok-soft:#233329;
+  --warn:#e0a05a; --warn-soft:#3a2c12;
+  --err:#e0796f; --err-soft:#3a2320;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{font-size:calc(16px * var(--zoom))}
+body{
+  background:
+    repeating-linear-gradient(92deg, rgba(0,0,0,.07) 0 2px, rgba(255,255,255,.035) 2px 9px),
+    linear-gradient(160deg, var(--desk), var(--desk2));
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh; line-height:1.55;
+}
+.serif{font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif}
+.container{max-width:1080px; margin:0 auto; padding:26px 16px 60px}
+
+/* Ordner-Optik: Ledermappe + Ringe + Papierseite */
+.binder{
+  position:relative;
+  background:linear-gradient(150deg, var(--leather), var(--leather2));
+  border-radius:18px;
+  padding:26px 24px 30px 72px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.binder::before{
+  content:""; position:absolute; inset:0; border-radius:18px; pointer-events:none;
+  background-image:
+    radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,.35) 0 46px, rgba(0,0,0,.10) 60px, rgba(0,0,0,0) 96px);
+  background-size:5px 5px, auto;
+}
+/* Ordner-Mechanik: Metallschiene + Ringe, die hinter der Seite verschwinden */
+.rings{
+  position:absolute; left:20px; top:46px; bottom:46px; width:70px; z-index:1; pointer-events:none;
+  display:flex; flex-direction:column; justify-content:space-around; align-items:flex-start;
+}
+.rings::before{
+  content:""; position:absolute; left:4px; top:-16px; bottom:-16px; width:20px; border-radius:10px;
+  background:linear-gradient(90deg, #5f656e 0%, #cfd4da 22%, #f2f4f7 40%, #a8aeb7 62%, #6b7079 88%, #4c525a 100%);
+  box-shadow:0 2px 8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.rings span{
+  position:relative; display:block; width:62px; height:42px; border-radius:50%; margin-left:2px;
+  background:conic-gradient(from 200deg,
+    #fdfefe 0deg, #c8cdd4 40deg, #80868f 92deg, #585e67 138deg,
+    #eef1f4 198deg, #adb3bc 252deg, #71777f 302deg, #e2e6ea 342deg, #fdfefe 360deg);
+  -webkit-mask:radial-gradient(closest-side, transparent 0 74%, #000 75%);
+  mask:radial-gradient(closest-side, transparent 0 74%, #000 75%);
+  filter:drop-shadow(1px 3px 4px rgba(0,0,0,.65));
+}
+.rings span::after{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background:
+    linear-gradient(128deg, rgba(255,255,255,.9) 0 12%, rgba(255,255,255,0) 38%),
+    linear-gradient(300deg, rgba(255,255,255,.45) 0 10%, rgba(255,255,255,0) 34%),
+    linear-gradient(210deg, rgba(0,0,0,.35) 0 14%, rgba(0,0,0,0) 42%);
+}
+.page{
+  position:relative; z-index:2;
+  background:var(--paper);
+  border-radius:6px 16px 16px 6px;
+  padding:28px 32px 26px 40px;
+  box-shadow:0 8px 26px rgba(0,0,0,.32);
+}
+/* Falzschatten an der Bundkante */
+.page::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:30px; pointer-events:none;
+  border-radius:6px 0 0 6px;
+  background:linear-gradient(90deg, rgba(0,0,0,.22) 0%, rgba(0,0,0,.07) 45%, rgba(0,0,0,0) 100%);
+}
+/* angedeuteter Papierstapel darunter */
+.page::after{
+  content:""; position:absolute; z-index:-1; left:24px; right:-7px; top:8px; bottom:-7px;
+  background:linear-gradient(180deg, #efe6d2, #e4d8be);
+  border-radius:0 14px 14px 0;
+  box-shadow:0 6px 16px rgba(0,0,0,.28);
+}
+:root[data-theme="dark"] .page::after{background:linear-gradient(180deg, #322c22, #241f18)}
+
+.skip-link{position:absolute; left:-999px; top:auto}
+.skip-link:focus{left:12px; top:12px; z-index:200; background:var(--paper); padding:10px 16px; border-radius:8px; box-shadow:0 4px 16px rgba(30,20,10,.2)}
+
+header{
+  display:flex; flex-direction:column; align-items:stretch; gap:16px;
+  padding:0 0 16px; margin-bottom:20px; background:transparent; border:none;
+  border-bottom:2px solid var(--ink); border-radius:0; box-shadow:none;
+}
+.brand{display:flex; align-items:center; gap:16px}
+.brand .icon{
+  width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:var(--green-soft); font-size:1.7rem; border:2px solid var(--line);
+}
+.brand h1{font-size:1.9rem; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.1}
+.brand .sub{font-size:.85rem; color:var(--ink-soft)}
+
+/* Registerreiter oben auf der Seite */
+.toolbar{
+  order:-1; display:flex; gap:6px; flex-wrap:wrap; align-items:flex-end;
+  margin:-46px -32px 0 -40px; padding:0 32px 0 40px;
+  border-bottom:1px solid var(--line);
+}
+.tool-group{
+  display:flex; border:1px solid var(--line); border-bottom:none;
+  border-radius:12px 12px 0 0; overflow:hidden; background:var(--paper2);
+  box-shadow:0 -2px 6px rgba(40,30,15,.10);
+}
+.tool-group:nth-of-type(1){background:var(--tab1)}
+.tool-group:nth-of-type(2){background:var(--tab2)}
+.tool-group:nth-of-type(3){background:var(--tab3)}
+.tool-group:nth-of-type(4){background:var(--tab4)}
+.tool-group:nth-of-type(5){background:var(--tab5)}
+.tool-group:nth-of-type(6){background:var(--tab6)}
+.tool-btn{border:none; background:transparent; color:var(--ink); padding:9px 15px; cursor:pointer; font-size:.86rem; font-weight:600}
+.tool-btn:hover{background:rgba(0,0,0,.07)}
+.tool-btn:focus-visible{outline:2px solid var(--green); outline-offset:-2px}
+.tool-group .tool-btn + .tool-btn{border-left:1px solid var(--line)}
+#zoomLevel{padding:9px 6px; font-size:.8rem; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+.btn-primary{
+  background:var(--green); color:#fdf8ec; border:none; font-weight:700;
+  padding:11px 22px; border-radius:100px; cursor:pointer; font-size:.92rem;
+}
+.btn-primary:hover{filter:brightness(1.15)}
+.btn-primary:focus-visible{outline:2px solid var(--terra); outline-offset:2px}
+
+.intro{
+  background:var(--green-soft); border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin-bottom:20px;
+  font-size:.9rem; color:var(--ink);
+}
+
+/* Stammdaten */
+.stamm{background:transparent; border:none; border-radius:0; padding:4px 0 0; margin-bottom:24px; box-shadow:none}
+.stamm h2{font-size:1.15rem; margin-bottom:14px; display:flex; align-items:center; gap:8px}
+.stamm-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+.field{display:flex; flex-direction:column; gap:5px}
+.field label{font-size:.78rem; color:var(--ink-soft)}
+.field input, .field select, .field textarea{
+  background:var(--paper2); border:1px solid var(--line); color:var(--ink); padding:10px 13px; border-radius:12px; font-size:.9rem; font-family:inherit;
+}
+.field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--green)}
+.field textarea{resize:vertical; min-height:60px}
+.stamm-save{display:flex; justify-content:flex-end; margin-top:14px}
+.saved-hint{font-size:.78rem; color:var(--ok); margin-right:auto; align-self:center; opacity:0; transition:opacity .3s}
+.saved-hint.show{opacity:1}
+
+/* Kategorien / Liste */
+.filter-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; align-items:center}
+.filter-row select, .filter-row input[type="search"]{
+  background:var(--paper2); border:1px solid var(--line); color:var(--ink); padding:10px 14px; border-radius:100px; font-size:.85rem;
+}
+.filter-row label{font-size:.78rem; color:var(--ink-soft)}
+
+.empty{
+  text-align:center; padding:50px 20px; color:var(--ink-soft); border:2px dashed var(--line); border-radius:16px; background:transparent;
+}
+
+.card-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px}
+.entry-card{
+  background:var(--paper2); border:1px solid var(--line); border-radius:18px; padding:18px; position:relative; overflow:hidden;
+  box-shadow:0 2px 6px rgba(40,30,15,.12);
+}
+.entry-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--green)}
+.entry-card.wichtig::before{background:var(--err)}
+.card-head{display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px}
+.card-head h3{font-size:1.05rem; font-weight:700}
+.cat-tag{font-size:.68rem; padding:3px 9px; border-radius:100px; background:var(--green-soft); color:var(--green); white-space:nowrap; font-weight:600}
+.wichtig-tag{font-size:.68rem; padding:3px 9px; border-radius:100px; background:var(--err-soft); color:var(--err); white-space:nowrap; font-weight:700; margin-left:6px}
+.card-body p{font-size:.85rem; margin:6px 0; white-space:pre-wrap}
+.card-body .lbl{font-size:.72rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.3px}
+.card-actions{display:flex; gap:8px; margin-top:12px}
+.icon-btn{
+  background:var(--paper2); border:1px solid var(--line); color:var(--ink); padding:7px 12px; border-radius:100px; cursor:pointer; font-size:.78rem;
+}
+.icon-btn:hover{border-color:var(--green)}
+.icon-btn.danger:hover{border-color:var(--err); color:var(--err)}
+
+/* Modal */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(30,22,12,.5); display:none; align-items:center; justify-content:center; z-index:100; padding:20px;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:26px; width:100%; max-width:520px;
+  max-height:90vh; overflow-y:auto; box-shadow:0 12px 40px rgba(30,20,10,.25);
+}
+.modal h2{font-size:1.15rem; margin-bottom:16px; font-weight:700}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:18px}
+.btn-secondary{background:var(--paper2); border:1px solid var(--line); color:var(--ink); padding:10px 18px; border-radius:100px; cursor:pointer}
+.help-text{font-size:.72rem; color:var(--ink-soft); margin-top:4px}
+.checkbox-row{display:flex; align-items:center; gap:8px; margin-bottom:14px}
+.checkbox-row input{width:18px; height:18px}
+.checkbox-row label{font-size:.85rem}
+
+/* Demo-Hinweise */
+.demo-banner{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px;
+  background:var(--terra-soft); color:var(--ink); border:1px solid var(--terra); border-radius:14px;
+  padding:12px 18px; margin-bottom:18px; font-size:.88rem;
+}
+.demo-banner strong{color:var(--terra)}
+.demo-banner .demo-count{font-variant-numeric:tabular-nums; font-weight:700}
+.btn-buy{
+  background:var(--terra); color:#fdf8ec; text-decoration:none; font-weight:700;
+  padding:9px 18px; border-radius:100px; font-size:.88rem; white-space:nowrap;
+}
+.btn-buy:hover{filter:brightness(1.1)}
+.btn-buy:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+.field .field-label{font-size:.78rem; color:var(--ink-soft)}
+.demo-locked{
+  background:var(--paper2); border:1px dashed var(--line); border-radius:12px; padding:10px 13px;
+  font-size:.82rem; color:var(--ink-soft);
+}
+.upsell-list{list-style:none; margin:4px 0 6px; font-size:.9rem}
+.upsell-list li{padding:3px 0}
+.upsell-list li::before{content:"✓ "; color:var(--green); font-weight:800}
+
+/* Rundgang / Tour */
+.tour-modal{max-width:440px; text-align:center; padding:32px 30px}
+.tour-step-count{font-size:.72rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px}
+.tour-emoji{font-size:2.6rem; margin-bottom:10px}
+.tour-modal h2{text-align:center; margin-bottom:12px}
+.tour-text{font-size:.95rem; color:var(--ink); margin-bottom:18px; line-height:1.6}
+.tour-dots{display:flex; justify-content:center; gap:7px; margin-bottom:6px}
+.tour-dots span{width:8px; height:8px; border-radius:50%; background:var(--line); display:inline-block}
+.tour-dots span.active{background:var(--green)}
+
+footer{text-align:center; margin-top:30px; color:var(--ink-soft); font-size:.78rem}
+footer nav a{color:var(--green); text-decoration:none; margin:0 8px}
+footer nav a:hover{text-decoration:underline}
+
+@media (max-width:700px){
+  .field-row{grid-template-columns:1fr}
+  .container{padding:10px 6px 40px}
+  /* Auf kleinen Displays ohne Ordner-Mechanik: nur Lederrahmen + Papierseite */
+  .binder{padding:9px; border-radius:14px}
+  .rings, .binder::before, .page::before, .page::after{display:none}
+  .page{padding:18px 15px 20px; border-radius:9px; box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .toolbar{margin:0 0 14px; padding:0; gap:7px}
+  .tool-group{border-radius:11px; border-bottom:1px solid var(--line); box-shadow:none}
+  .brand{gap:12px}
+  .brand .icon{width:46px; height:46px; font-size:1.4rem}
+  .brand h1{font-size:1.35rem}
+  .brand .sub{font-size:.78rem}
+}
+
+@media print{
+  header .toolbar, .filter-row, .card-actions, .stamm-save, footer nav, .skip-link{display:none !important}
+  body{background:#fff !important; color:#000}
+  .container{max-width:100%; padding:0}
+  .binder{background:none !important; padding:0; border-radius:0; box-shadow:none}
+  .binder::before, .rings, .page::before, .page::after{display:none !important}
+  .page{background:#fff; padding:0; border-radius:0; box-shadow:none}
+  .stamm, .entry-card, header, .intro{box-shadow:none; border:1px solid #999}
+  .card-grid{grid-template-columns:1fr 1fr; gap:10px}
+  .entry-card{break-inside:avoid}
+  .demo-banner{display:none !important}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Zum Inhalt springen</a>
+
+<div class="container">
+ <div class="demo-banner" role="note" aria-label="Hinweis zur Demo-Version">
+   <span><strong>Demo-Version</strong> · <span class="demo-count" id="demoCount">0 von 3</span> Einträgen belegt · Anhänge und Backup gibt es in der Vollversion</span>
+   <a class="btn-buy" href="https://www.checkout-ds24.com/product/723647/?ds24tr=demo">Vollversion — 22,90&nbsp;€</a>
+ </div>
+ <div class="binder">
+  <div class="rings" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="page">
+  <header>
+    <div class="brand">
+      <span class="icon" aria-hidden="true">🗂️</span>
+      <div>
+        <h1 class="serif">Notfallmappe Digital</h1>
+        <div class="sub">Alles Wichtige für den Notfall an einem Ort</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="tool-group" role="group" aria-label="Schriftgröße">
+        <button type="button" class="tool-btn" id="zoomOut" aria-label="Schrift verkleinern">−</button>
+        <span id="zoomLevel">100%</span>
+        <button type="button" class="tool-btn" id="zoomIn" aria-label="Schrift vergrößern">+</button>
+      </div>
+      <div class="tool-group" role="group" aria-label="Darstellung">
+        <button type="button" class="tool-btn" id="themeToggle" aria-pressed="false" aria-label="Hell/Dunkel umschalten">◐ Hell/Dunkel</button>
+      </div>
+      <div class="tool-group" role="group" aria-label="Drucken">
+        <button type="button" class="tool-btn" id="printBtn">🖨 Drucken</button>
+      </div>
+      <div class="tool-group" role="group" aria-label="Backup">
+        <button type="button" class="tool-btn" data-upsell="Backup &amp; Wiederherstellen">💾 Backup 🔒</button>
+      </div>
+      <div class="tool-group" role="group" aria-label="Sicherheit" id="pinToolGroup">
+        <button type="button" class="tool-btn" id="pinSetupBtn">🔒 PIN-Schutz einrichten</button>
+      </div>
+      <div class="tool-group" role="group" aria-label="Hilfe">
+        <button type="button" class="tool-btn" id="tourBtn">🧭 Rundgang</button>
+      </div>
+      <button type="button" class="btn-primary" id="addBtn">+ Neuer Eintrag</button>
+    </div>
+  </header>
+
+  <div class="intro">
+    Trage hier alles ein, was Angehörige im Notfall sofort finden müssen — Kontakte, Medikamente,
+    Vollmachten, Versicherungen. In dieser Demo kannst du bis zu 3 Einträge anlegen und alles in Ruhe
+    ausprobieren. Alle Daten bleiben ausschließlich in deinem Browser auf diesem Gerät — nichts wird
+    an uns oder an einen Server übertragen.
+  </div>
+
+  <main id="main">
+    <section class="stamm" aria-label="Persönliche Stammdaten">
+      <h2 class="serif">👤 Persönliche Angaben</h2>
+      <form id="stammForm">
+        <div class="stamm-grid">
+          <div class="field">
+            <label for="sName">Vollständiger Name</label>
+            <input type="text" id="sName" placeholder="Vor- und Nachname">
+          </div>
+          <div class="field">
+            <label for="sGeburt">Geburtsdatum</label>
+            <input type="date" id="sGeburt">
+          </div>
+          <div class="field">
+            <label for="sAdresse">Anschrift</label>
+            <input type="text" id="sAdresse" placeholder="Straße, PLZ, Ort">
+          </div>
+          <div class="field">
+            <label for="sBlutgruppe">Blutgruppe (optional)</label>
+            <input type="text" id="sBlutgruppe" placeholder="z. B. A positiv">
+          </div>
+          <div class="field">
+            <label for="sKrankenkasse">Krankenkasse</label>
+            <input type="text" id="sKrankenkasse" placeholder="Name der Krankenkasse">
+          </div>
+          <div class="field">
+            <label for="sVersichertennr">Versichertennummer</label>
+            <input type="text" id="sVersichertennr">
+          </div>
+          <div class="field">
+            <label for="sHausarzt">Hausarzt (Name &amp; Telefon)</label>
+            <input type="text" id="sHausarzt" placeholder="z. B. Dr. Müller, 09193 12345">
+          </div>
+          <div class="field">
+            <label for="sNotfallkontakt">Wichtigster Notfallkontakt</label>
+            <input type="text" id="sNotfallkontakt" placeholder="Name, Beziehung, Telefon">
+          </div>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="sAllergien">Allergien &amp; Unverträglichkeiten</label>
+          <textarea id="sAllergien" placeholder="z. B. Penicillin-Allergie, Laktoseintoleranz"></textarea>
+        </div>
+        <div class="stamm-save">
+          <span class="saved-hint" id="stammSaved">✓ Gespeichert</span>
+          <button type="submit" class="btn-primary">Angaben speichern</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="filter-row">
+      <label for="filterCat">Kategorie:</label>
+      <select id="filterCat" aria-label="Nach Kategorie filtern">
+        <option value="">Alle</option>
+        <option value="Kontakt">Kontakt</option>
+        <option value="Medikament">Medikament</option>
+        <option value="Vollmacht/Dokument">Vollmacht/Dokument</option>
+        <option value="Versicherung">Versicherung</option>
+        <option value="Bank/Finanzen">Bank/Finanzen</option>
+        <option value="Sonstiges">Sonstiges</option>
+      </select>
+      <input type="search" id="searchBox" placeholder="Suchen…" aria-label="Einträge durchsuchen">
+    </div>
+
+    <div id="emptyState" class="empty">Noch keine Einträge vorhanden. Klick oben auf "+ Neuer Eintrag".</div>
+    <div class="card-grid" id="cardGrid" aria-label="Eintragsliste"></div>
+  </main>
+
+  <footer>
+    © 2026 GZ-AI.-Stacks — Alle Daten bleiben ausschließlich auf diesem Gerät. Kein Server, kein Konto, kein Tracking.
+    <nav aria-label="Rechtliche Hinweise">
+      <a href="../">Zur Produktseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="../agb.html">AGB</a>
+      <a href="../widerruf.html">Widerruf</a>
+    </nav>
+  </footer>
+  </div>
+ </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle" class="serif">Neuer Eintrag</h2>
+    <form id="entryForm">
+      <input type="hidden" id="entryId">
+      <div class="field" style="margin-bottom:14px">
+        <label for="fTitle">Titel</label>
+        <input type="text" id="fTitle" required placeholder="z.B. Tochter Anna, Blutdrucktablette, Vorsorgevollmacht">
+      </div>
+      <div class="field-row" style="margin-bottom:14px">
+        <div class="field">
+          <label for="fCategory">Kategorie</label>
+          <select id="fCategory">
+            <option>Kontakt</option>
+            <option>Medikament</option>
+            <option>Vollmacht/Dokument</option>
+            <option>Versicherung</option>
+            <option>Bank/Finanzen</option>
+            <option>Sonstiges</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fPhone">Telefon (optional)</label>
+          <input type="tel" id="fPhone" placeholder="z. B. 0151 1234567">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label for="fDetails">Details</label>
+        <textarea id="fDetails" placeholder="z. B. Dosierung und Einnahmezeit, Vertragsnummer, wichtige Hinweise"></textarea>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label for="fLocation">Aufbewahrungsort des Originals (optional)</label>
+        <input type="text" id="fLocation" placeholder="z. B. Ordner im Wohnzimmerschrank, Bankschließfach">
+        <div class="help-text">Wo liegt das Original-Dokument, falls vorhanden?</div>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <span class="field-label">Dokumente anhängen (Foto, Scan, PDF)</span>
+        <div class="demo-locked">🔒 In der Vollversion hängst du hier Fotos oder Scans direkt an den Eintrag an — z.&nbsp;B. Vollmacht oder Versicherungsschein.</div>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="fWichtig">
+        <label for="fWichtig">Als besonders wichtig markieren (rot hervorheben)</label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelBtn">Abbrechen</button>
+        <button type="submit" class="btn-primary" id="saveBtn">Speichern</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="lockOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <h2 id="lockTitle" class="serif">🔒 PIN erforderlich</h2>
+    <p class="help-text" style="margin-bottom:14px">Deine Notfallmappe ist geschützt. Gib deine PIN ein, um sie zu öffnen.</p>
+    <form id="lockForm">
+      <div class="field" style="margin-bottom:14px">
+        <label for="lockPin">PIN</label>
+        <input type="password" id="lockPin" inputmode="numeric" autocomplete="off" required autofocus>
+      </div>
+      <div class="help-text" id="lockError" style="color:var(--err); min-height:1.2em"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary">Entsperren</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="pinSetupOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pinSetupTitle">
+    <h2 id="pinSetupTitle" class="serif">🔒 PIN-Schutz einrichten</h2>
+    <p class="help-text" style="margin-bottom:14px">Ab jetzt werden deine Angaben und Einträge nur verschlüsselt gespeichert. Du brauchst die PIN künftig bei jedem Öffnen der App.</p>
+    <form id="pinSetupForm">
+      <div class="field" style="margin-bottom:14px">
+        <label for="newPin">Neue PIN (mind. 4 Zeichen)</label>
+        <input type="password" id="newPin" inputmode="numeric" autocomplete="off" minlength="4" required>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label for="newPinConfirm">PIN wiederholen</label>
+        <input type="password" id="newPinConfirm" inputmode="numeric" autocomplete="off" minlength="4" required>
+      </div>
+      <div class="help-text" id="pinSetupError" style="color:var(--err); min-height:1.2em"></div>
+      <div class="callout warn" style="margin:10px 0"><span class="ic">⚠</span><div><strong>Wichtig:</strong> Es gibt keine PIN-Wiederherstellung. Vergisst du die PIN, sind alle Daten unwiederbringlich verloren. Notiere sie dir an einem sicheren Ort. Angehängte Dokumente sind von diesem Schutz aktuell nicht mit umfasst.</div></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="pinSetupCancel">Abbrechen</button>
+        <button type="submit" class="btn-primary">PIN aktivieren</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="upsellOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="upsellTitle">
+    <h2 id="upsellTitle" class="serif">🔒 In der Vollversion</h2>
+    <p class="help-text" id="upsellReason" style="font-size:.9rem; margin-bottom:12px"></p>
+    <ul class="upsell-list">
+      <li>Unbegrenzt viele Einträge</li>
+      <li>Fotos und Scans direkt am Eintrag</li>
+      <li>Backup &amp; Wiederherstellen (auch auf ein neues Gerät)</li>
+      <li>Als eigene Datei auf deinem Gerät, komplett offline</li>
+      <li>Einmal 22,90&nbsp;€, kein Abo</li>
+    </ul>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="upsellClose">Weiter testen</button>
+      <a class="btn-buy" href="https://www.checkout-ds24.com/product/723647/?ds24tr=demo">Vollversion kaufen</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="tourOverlay">
+  <div class="modal tour-modal" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="tour-step-count" id="tourStepCount">Schritt 1 von 5</div>
+    <div class="tour-emoji" id="tourEmoji" aria-hidden="true">🗂️</div>
+    <h2 id="tourTitle" class="serif">Willkommen</h2>
+    <p id="tourText" class="tour-text"></p>
+    <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
+    <div class="modal-actions" style="justify-content:space-between">
+      <button type="button" class="btn-secondary" id="tourSkip">Überspringen</button>
+      <div style="display:flex; gap:10px">
+        <button type="button" class="btn-secondary" id="tourBack">Zurück</button>
+        <button type="button" class="btn-primary" id="tourNext">Weiter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* Demo: eigener Speicherbereich, damit sich Demo- und Vollversionsdaten nie vermischen */
+  var STORAGE_KEY = 'notfallmappe-demo-entries';
+  var STAMM_KEY = 'notfallmappe-demo-stammdaten';
+  var ZOOM_KEY = 'notfallmappe-demo-zoom';
+  var THEME_KEY = 'notfallmappe-demo-theme';
+  var LOCK_KEY = 'notfallmappe-demo-locked';
+  var SALT_KEY = 'notfallmappe-demo-salt';
+  var DEMO_MAX_ENTRIES = 3;
+  var root = document.documentElement;
+
+  /* PIN-Verschlüsselung (AES-GCM, Schlüssel via PBKDF2 aus der PIN abgeleitet) */
+  var sessionKey = null; // CryptoKey, nur im Speicher dieser Session
+  function b64FromBuf(buf){
+    var bytes = new Uint8Array(buf), bin = '';
+    for(var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function bufFromB64(b64){
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+  function deriveKey(pin, saltBuf){
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey'])
+      .then(function(baseKey){
+        return crypto.subtle.deriveKey(
+          {name:'PBKDF2', salt:saltBuf, iterations:150000, hash:'SHA-256'},
+          baseKey, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']
+        );
+      });
+  }
+  function encryptWithKey(key, dataObj){
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var plaintext = new TextEncoder().encode(JSON.stringify(dataObj));
+    return crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, key, plaintext).then(function(cipherBuf){
+      return b64FromBuf(iv) + '.' + b64FromBuf(cipherBuf);
+    });
+  }
+  function decryptWithKey(key, blobStr){
+    var parts = blobStr.split('.');
+    var iv = new Uint8Array(bufFromB64(parts[0]));
+    var cipherBuf = bufFromB64(parts[1]);
+    return crypto.subtle.decrypt({name:'AES-GCM', iv:iv}, key, cipherBuf).then(function(plainBuf){
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    });
+  }
+  function isLocked(){ return localStorage.getItem(LOCK_KEY) === '1'; }
+
+  /* Zoom */
+  var zoom = parseInt(localStorage.getItem(ZOOM_KEY), 10) || 100;
+  var zoomLabel = document.getElementById('zoomLevel');
+  function applyZoom(){
+    zoom = Math.max(80, Math.min(160, zoom));
+    root.style.setProperty('--zoom', zoom / 100);
+    zoomLabel.textContent = zoom + '%';
+    localStorage.setItem(ZOOM_KEY, zoom);
+  }
+  document.getElementById('zoomIn').addEventListener('click', function(){ zoom += 10; applyZoom(); });
+  document.getElementById('zoomOut').addEventListener('click', function(){ zoom -= 10; applyZoom(); });
+  applyZoom();
+
+  /* Theme */
+  var themeBtn = document.getElementById('themeToggle');
+  var savedTheme = localStorage.getItem(THEME_KEY);
+  if(savedTheme){
+    root.setAttribute('data-theme', savedTheme);
+    themeBtn.setAttribute('aria-pressed', savedTheme === 'dark' ? 'true' : 'false');
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem(THEME_KEY, next);
+    themeBtn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+  });
+
+  /* Drucken */
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  /* Stammdaten */
+  var stammFields = ['sName','sGeburt','sAdresse','sBlutgruppe','sKrankenkasse','sVersichertennr','sHausarzt','sNotfallkontakt','sAllergien'];
+  function populateStammFields(data){
+    stammFields.forEach(function(id){
+      if(data[id] !== undefined) document.getElementById(id).value = data[id];
+    });
+  }
+  function readStammFields(){
+    var data = {};
+    stammFields.forEach(function(id){ data[id] = document.getElementById(id).value; });
+    return data;
+  }
+  function loadStammdatenPlain(){
+    try { return JSON.parse(localStorage.getItem(STAMM_KEY)) || {}; }
+    catch(e){ return {}; }
+  }
+  document.getElementById('stammForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = readStammFields();
+    var hint = document.getElementById('stammSaved');
+    function showSaved(){
+      hint.classList.add('show');
+      setTimeout(function(){ hint.classList.remove('show'); }, 2000);
+    }
+    if(isLocked() && sessionKey){
+      encryptWithKey(sessionKey, data).then(function(blob){
+        localStorage.setItem(STAMM_KEY, blob);
+        showSaved();
+      });
+    } else {
+      localStorage.setItem(STAMM_KEY, JSON.stringify(data));
+      showSaved();
+    }
+  });
+
+  /* Einträge */
+  function loadEntriesPlain(){
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch(e){ return []; }
+  }
+  function saveEntries(list){
+    if(isLocked() && sessionKey){
+      encryptWithKey(sessionKey, list).then(function(blob){ localStorage.setItem(STORAGE_KEY, blob); });
+    } else {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+  }
+  var entries = [];
+
+  /* Demo-Grenzen: Zähler im Banner + Hinweisfenster zur Vollversion */
+  var upsellOverlay = document.getElementById('upsellOverlay');
+  function updateDemoCount(){
+    document.getElementById('demoCount').textContent = entries.length + ' von ' + DEMO_MAX_ENTRIES;
+  }
+  function isDemoLimitReached(){ return entries.length >= DEMO_MAX_ENTRIES; }
+  function openUpsell(reason){
+    document.getElementById('upsellReason').textContent = reason;
+    upsellOverlay.classList.add('open');
+    document.getElementById('upsellClose').focus();
+  }
+  function closeUpsell(){ upsellOverlay.classList.remove('open'); }
+  document.getElementById('upsellClose').addEventListener('click', closeUpsell);
+  upsellOverlay.addEventListener('click', function(e){ if(e.target === upsellOverlay) closeUpsell(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && upsellOverlay.classList.contains('open')) closeUpsell();
+  });
+  document.querySelectorAll('[data-upsell]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openUpsell('„' + btn.dataset.upsell + '“ ist in der Demo nicht enthalten.');
+    });
+  });
+
+  function escapeHtml(s){
+    var div = document.createElement('div');
+    div.textContent = s || '';
+    return div.innerHTML;
+  }
+
+  function render(){
+    var grid = document.getElementById('cardGrid');
+    var empty = document.getElementById('emptyState');
+    var catFilter = document.getElementById('filterCat').value;
+    var search = document.getElementById('searchBox').value.toLowerCase();
+
+    var filtered = entries.filter(function(e){
+      if(catFilter && e.category !== catFilter) return false;
+      if(search && e.title.toLowerCase().indexOf(search) === -1 && (e.details || '').toLowerCase().indexOf(search) === -1) return false;
+      return true;
+    });
+
+    grid.innerHTML = '';
+    empty.style.display = entries.length === 0 ? 'block' : 'none';
+
+    filtered.sort(function(a,b){
+      if(!!a.wichtig !== !!b.wichtig) return a.wichtig ? -1 : 1;
+      return a.title.localeCompare(b.title, 'de');
+    });
+
+    filtered.forEach(function(e){
+      var card = document.createElement('article');
+      card.className = 'entry-card' + (e.wichtig ? ' wichtig' : '');
+
+      var body = '';
+      if(e.details) body += '<p>' + escapeHtml(e.details) + '</p>';
+      if(e.phone) body += '<p><span class="lbl">Telefon:</span> ' + escapeHtml(e.phone) + '</p>';
+      if(e.location) body += '<p><span class="lbl">Original liegt bei:</span> ' + escapeHtml(e.location) + '</p>';
+
+      card.innerHTML =
+        '<div class="card-head">' +
+          '<h3>' + escapeHtml(e.title) + '</h3>' +
+          '<span><span class="cat-tag">' + escapeHtml(e.category) + '</span>' +
+          (e.wichtig ? '<span class="wichtig-tag">Wichtig</span>' : '') + '</span>' +
+        '</div>' +
+        '<div class="card-body">' + body + '</div>' +
+        '<div class="card-actions">' +
+          '<button type="button" class="icon-btn" data-edit="' + e.id + '">✏ Bearbeiten</button>' +
+          '<button type="button" class="icon-btn danger" data-delete="' + e.id + '">🗑 Löschen</button>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+
+    grid.querySelectorAll('[data-edit]').forEach(function(btn){
+      btn.addEventListener('click', function(){ openModal(btn.dataset.edit); });
+    });
+    grid.querySelectorAll('[data-delete]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(confirm('Diesen Eintrag wirklich löschen?')){
+          entries = entries.filter(function(e){ return e.id !== btn.dataset.delete; });
+          saveEntries(entries);
+          render();
+        }
+      });
+    });
+    updateDemoCount();
+  }
+
+  /* Modal */
+  var overlay = document.getElementById('modalOverlay');
+  var form = document.getElementById('entryForm');
+
+  function openModal(id){
+    document.getElementById('modalTitle').textContent = id ? 'Eintrag bearbeiten' : 'Neuer Eintrag';
+    document.getElementById('entryId').value = id || '';
+    if(id){
+      var e = entries.find(function(x){ return x.id === id; });
+      document.getElementById('fTitle').value = e.title;
+      document.getElementById('fCategory').value = e.category;
+      document.getElementById('fPhone').value = e.phone || '';
+      document.getElementById('fDetails').value = e.details || '';
+      document.getElementById('fLocation').value = e.location || '';
+      document.getElementById('fWichtig').checked = !!e.wichtig;
+    } else {
+      form.reset();
+    }
+    overlay.classList.add('open');
+    document.getElementById('fTitle').focus();
+  }
+  function closeModal(){ overlay.classList.remove('open'); }
+  document.getElementById('addBtn').addEventListener('click', function(){
+    if(isDemoLimitReached()){
+      openUpsell('Die Demo ist auf ' + DEMO_MAX_ENTRIES + ' Einträge begrenzt. Bestehende Einträge kannst du weiter bearbeiten oder löschen.');
+      return;
+    }
+    openModal(null);
+  });
+  document.getElementById('cancelBtn').addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var id = document.getElementById('entryId').value;
+    if(!id && isDemoLimitReached()){
+      closeModal();
+      openUpsell('Die Demo ist auf ' + DEMO_MAX_ENTRIES + ' Einträge begrenzt.');
+      return;
+    }
+    var data = {
+      id: id || (Date.now().toString(36) + Math.random().toString(36).slice(2,7)),
+      title: document.getElementById('fTitle').value.trim(),
+      category: document.getElementById('fCategory').value,
+      phone: document.getElementById('fPhone').value.trim(),
+      details: document.getElementById('fDetails').value.trim(),
+      location: document.getElementById('fLocation').value.trim(),
+      wichtig: document.getElementById('fWichtig').checked
+    };
+    if(id){
+      entries = entries.map(function(e){ return e.id === id ? data : e; });
+    } else {
+      entries.push(data);
+    }
+    saveEntries(entries);
+    closeModal();
+    render();
+  });
+
+  document.getElementById('filterCat').addEventListener('change', render);
+  document.getElementById('searchBox').addEventListener('input', render);
+
+  /* Rundgang / Tour */
+  var TOUR_SEEN_KEY = 'notfallmappe-demo-tour-gesehen';
+  var tourSteps = [
+    {
+      emoji: '🗂️',
+      title: 'Willkommen bei der Notfallmappe',
+      text: 'Hier trägst du alles ein, was Angehörige im Notfall sofort finden müssen — Kontakte, Medikamente, Vollmachten, Versicherungen. Alles bleibt ausschließlich auf diesem Gerät gespeichert. Der Rundgang dauert eine Minute.'
+    },
+    {
+      emoji: '👤',
+      title: 'Persönliche Angaben',
+      text: 'Oben füllst du deine Stammdaten aus: Name, Geburtsdatum, Krankenkasse, Hausarzt, wichtigster Notfallkontakt und Allergien. Ein Klick auf "Angaben speichern" sichert sie sofort.'
+    },
+    {
+      emoji: '➕',
+      title: 'Einträge anlegen',
+      text: 'Über "+ Neuer Eintrag" fügst du Kontakte, Medikamente, Vollmachten, Versicherungen oder Sonstiges hinzu — mit Details, Telefonnummer und dem Ort, an dem das Original-Dokument liegt. In der Demo sind es bis zu 3 Einträge, in der Vollversion beliebig viele, dazu angehängte Fotos oder Scans.'
+    },
+    {
+      emoji: '🚨',
+      title: 'Wichtig markieren',
+      text: 'Besonders dringende Einträge markierst du als "Wichtig" — sie werden rot hervorgehoben und stehen immer ganz oben in der Liste.'
+    },
+    {
+      emoji: '🖨',
+      title: 'Ausdrucken nicht vergessen',
+      text: 'Über "🖨 Drucken" erstellst du eine Papierversion für den Ordner zu Hause — falls Angehörige im Ernstfall keinen Zugriff auf dieses Gerät haben. Am besten nach jeder Änderung neu ausdrucken.'
+    }
+  ];
+  var tourIndex = 0;
+  var tourOverlay = document.getElementById('tourOverlay');
+  var tourDotsEl = document.getElementById('tourDots');
+  tourSteps.forEach(function(){
+    var dot = document.createElement('span');
+    tourDotsEl.appendChild(dot);
+  });
+  function renderTourStep(){
+    var step = tourSteps[tourIndex];
+    document.getElementById('tourStepCount').textContent = 'Schritt ' + (tourIndex + 1) + ' von ' + tourSteps.length;
+    document.getElementById('tourEmoji').textContent = step.emoji;
+    document.getElementById('tourTitle').textContent = step.title;
+    document.getElementById('tourText').textContent = step.text;
+    Array.prototype.forEach.call(tourDotsEl.children, function(dot, i){
+      dot.classList.toggle('active', i === tourIndex);
+    });
+    document.getElementById('tourBack').style.visibility = tourIndex === 0 ? 'hidden' : 'visible';
+    document.getElementById('tourNext').textContent = tourIndex === tourSteps.length - 1 ? 'Fertig' : 'Weiter';
+  }
+  function openTour(){
+    tourIndex = 0;
+    renderTourStep();
+    tourOverlay.classList.add('open');
+    document.getElementById('tourNext').focus();
+  }
+  function closeTour(){
+    tourOverlay.classList.remove('open');
+    localStorage.setItem(TOUR_SEEN_KEY, '1');
+  }
+  document.getElementById('tourBtn').addEventListener('click', openTour);
+  document.getElementById('tourSkip').addEventListener('click', closeTour);
+  document.getElementById('tourNext').addEventListener('click', function(){
+    if(tourIndex === tourSteps.length - 1){ closeTour(); return; }
+    tourIndex++;
+    renderTourStep();
+  });
+  document.getElementById('tourBack').addEventListener('click', function(){
+    if(tourIndex === 0) return;
+    tourIndex--;
+    renderTourStep();
+  });
+  tourOverlay.addEventListener('click', function(e){ if(e.target === tourOverlay) closeTour(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && tourOverlay.classList.contains('open')) closeTour();
+  });
+  /* PIN-Schutz: Einrichten, Sperrbildschirm, Start-Gating */
+  var pinToolGroup = document.getElementById('pinToolGroup');
+  var lockOverlay = document.getElementById('lockOverlay');
+  var pinSetupOverlay = document.getElementById('pinSetupOverlay');
+
+  function onDataReady(){
+    render();
+    if(!localStorage.getItem(TOUR_SEEN_KEY)) openTour();
+  }
+
+  document.getElementById('pinSetupBtn').addEventListener('click', function(){
+    document.getElementById('pinSetupError').textContent = '';
+    document.getElementById('pinSetupForm').reset();
+    pinSetupOverlay.classList.add('open');
+    document.getElementById('newPin').focus();
+  });
+  document.getElementById('pinSetupCancel').addEventListener('click', function(){
+    pinSetupOverlay.classList.remove('open');
+  });
+  document.getElementById('pinSetupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var pin = document.getElementById('newPin').value;
+    var confirmPin = document.getElementById('newPinConfirm').value;
+    var errEl = document.getElementById('pinSetupError');
+    if(pin !== confirmPin){ errEl.textContent = 'Die beiden PINs stimmen nicht überein.'; return; }
+    if(pin.length < 4){ errEl.textContent = 'Die PIN muss mindestens 4 Zeichen haben.'; return; }
+    var saltBuf = crypto.getRandomValues(new Uint8Array(16));
+    deriveKey(pin, saltBuf).then(function(key){
+      var currentStamm = readStammFields();
+      return Promise.all([
+        encryptWithKey(key, currentStamm),
+        encryptWithKey(key, entries)
+      ]).then(function(blobs){
+        localStorage.setItem(STAMM_KEY, blobs[0]);
+        localStorage.setItem(STORAGE_KEY, blobs[1]);
+        localStorage.setItem(SALT_KEY, b64FromBuf(saltBuf));
+        localStorage.setItem(LOCK_KEY, '1');
+        sessionKey = key;
+        pinSetupOverlay.classList.remove('open');
+        pinToolGroup.style.display = 'none';
+        alert('PIN-Schutz ist jetzt aktiv. Beim nächsten Öffnen der App wird die PIN abgefragt.');
+      });
+    }).catch(function(err){
+      errEl.textContent = 'Fehler beim Einrichten: ' + err.message;
+    });
+  });
+
+  document.getElementById('lockForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var pin = document.getElementById('lockPin').value;
+    var errEl = document.getElementById('lockError');
+    errEl.textContent = '';
+    var saltBuf = bufFromB64(localStorage.getItem(SALT_KEY));
+    deriveKey(pin, saltBuf).then(function(key){
+      return Promise.all([
+        decryptWithKey(key, localStorage.getItem(STAMM_KEY)),
+        decryptWithKey(key, localStorage.getItem(STORAGE_KEY))
+      ]).then(function(results){
+        sessionKey = key;
+        populateStammFields(results[0]);
+        entries = results[1];
+        lockOverlay.classList.remove('open');
+        onDataReady();
+      });
+    }).catch(function(){
+      errEl.textContent = 'Falsche PIN. Bitte erneut versuchen.';
+      document.getElementById('lockPin').value = '';
+      document.getElementById('lockPin').focus();
+    });
+  });
+
+  if(isLocked()){
+    pinToolGroup.style.display = 'none';
+    lockOverlay.classList.add('open');
+  } else {
+    populateStammFields(loadStammdatenPlain());
+    entries = loadEntriesPlain();
+    onDataReady();
+  }
+})();
+</script>
+</body>
+</html>
